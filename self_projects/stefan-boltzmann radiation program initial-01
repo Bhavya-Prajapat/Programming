@@ -1,4 +1,4 @@
-#include<stdio.h>//A stefan boltsmann radiation solver for pre-defined standard surfaces.
+#include<stdio.h>//A stefan boltzmann radiation solver for pre-defined standard surfaces.
 #include<string.h>
 #include<math.h>
 
