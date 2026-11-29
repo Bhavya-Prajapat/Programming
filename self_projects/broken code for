@@ -1,0 +1,76 @@
+#include<stdio.h>//A stefan boltsmann radiation solver for pre-defined standard surfaces.
+#include<string.h>
+#include<math.h>
+
+#define pi 3.1415926535
+
+char Ar[20];
+
+void Area(void)
+{
+    printf("what type of surface do you have?\n");
+    scanf("%19s",Ar);
+    printf("%s",Ar);
+}
+
+double area_sphere(double r)
+{
+    if (strcmp(Ar, "sphere")==0) 
+    {
+     double areasphere;
+        printf("Radius of Sphere;\n");
+        scanf("%lf",&r);
+        areasphere = 4*pi*r*r;
+        return areasphere;
+    }
+    else 
+        return 0;
+}
+
+double area_cube(double side_c)
+{
+    if (strcmp(Ar,"cube")==0)
+    {
+        double area_cube;
+        printf("Side of cube:\n");
+        scanf("%lf",&side_c);
+        area_cube=6*side_c*side_c;
+        return area_cube;
+    }
+    else 
+        return 0;
+}
+
+double area_cuboid(double a,double b,double c)
+{
+if (strcmp(Ar,"rectangle")==0)
+{
+    double area_rectangle;
+    printf("Enter sides of the rectangle\n");
+    scanf("%lf,%lf,%lf",&a,&b,&c);
+    area_rectangle=2*(a*b+b*c+c*a);
+    return area_rectangle;
+}
+else 
+printf("return valid input!\n");
+return 0;
+}
+
+
+int main(void)
+{
+const double SIGMA = 5.670374419e-8;
+double AREA;
+Area();
+if (strcmp(Ar,"sphere")==0)
+{
+AREA = area_sphere(r);
+}
+else if (strcmp(Ar,"cube")==0)
+{
+AREA = area_cube(side_c)
+}
+
+
+return 0;
+}
