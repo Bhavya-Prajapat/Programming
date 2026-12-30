@@ -1,4 +1,4 @@
-#include<stdio.h>//A stefan boltzmann radiation solver for pre-defined standard surfaces.
+#include<stdio.h>//A stefan boltsmann radiation solver for pre-defined standard surfaces.
 #include<string.h>
 #include<math.h>
 
@@ -67,33 +67,34 @@ double AREA;
 printf("The area of %s is %lf\n",Ar,AREA);
 
 printf("Enter the temperature of object:");
-scanf("%Lf",T_o);
+scanf("%Lf",&T_o);
+getchar();
 printf("Enter the temperature of surrounding:");
-scanf("%Lf",T_s);
+scanf("%Lf",&T_s);
+getchar();
 
 printf("what is the material of object?(iron,steel,titanium,black body)");
 char material[30];
-scanf("%s",material);
-
+scanf("%[^\n]",material);
 if (strcmp(material,"iron")==0)
 {
-    double e_i= 0.28;
-    return e_i;
+    e= 0.28;
+    
 }
 else if (strcmp(material,"steel")==0)
 {
-    double e_s= 0.16;
-    return e_s;
+    e= 0.16;
+
 }
 else if (strcmp(material,"titanium")==0)
 {
-    double e_t= 0.30;
-    return e_t;
+    e= 0.30;
+    
 }
 else if (strcmp(material,"black body")==0)
 {
-    double e_b= 1;
-    return e_b;
+    e= 1;
+    
 }
 else
 {
@@ -101,8 +102,9 @@ printf("provide valid input");
 }
 
 
-
-
+dQ = SIGMA * AREA * e * (pow(T_o, 4) - pow(T_s, 4));
+ 
+printf("The rate of heat flow is:%lf watt",dQ);
 
 return 0;
 }
